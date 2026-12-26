@@ -1,0 +1,30 @@
+# 雅思随听 · IELTS Daily
+
+[打开公开学习页](https://ielts-daily-listen-72a6.earnedraven256.chatgpt.site) · [下载项目 ZIP](https://github.com/likeastaraugust-bit/ielts-daily/archive/refs/heads/main.zip)
+
+面向在职自学者的雅思学术类练习页与 Codex Skill。可直接使用网页，也可以下载 ZIP 并在浏览器中打开 `skills/ielts-daily/assets/index.html`。无需安装依赖。联网访问第三方原文与音频，部分网站可能要求登录或订阅。进度和作答保存在当前浏览器，清除浏览器数据会丢失记录。
+
+## 每天怎么练
+
+| 时段 | 任务 |
+| --- | --- |
+| 早晨 | [IDP 整卷](https://ielts.idp.com/about/ielts-familiarisation-tests) 或 [British Council 模考](https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test)，在官方播放器做四部分 40 题，回到网页记录分数 |
+| 通勤及午休 | 每天 210 词分七组，从 350 词中轮换，收藏生词 |
+| 晚间 | 口语三部分、学术阅读 60 分钟、图表与议论文 60 分钟 |
+| 睡前 | 复盘定位错误和拼写，重做错题 |
+
+网页包含 8 组官方听力专项入口、10 组口语写作主题和一套 40 题媒体阅读自测。固定材料会重复，建议区分初测和重做分数。媒体阅读使用 National Geographic、Smithsonian 和 NASA Science 原文链接，自编题与模拟数据仅供训练。项目独立制作，未收录第三方录音、全文或付费题库，与 IELTS 官方和雅思哥无隶属关系。
+
+## 安装 Skill
+
+在 Codex 中发送以下请求。
+
+> 请用 $skill-installer 安装 https://github.com/likeastaraugust-bit/ielts-daily/tree/main/skills/ielts-daily
+
+也可将解压后的 `skills/ielts-daily` 目录复制到 `~/.codex/skills/`，重启 Codex 后试试以下指令。
+
+- `$ielts-daily 开始口语全真模拟，一次问一题，最后再点评。`
+- `$ielts-daily 用三篇新的英文媒体文章出一套40题阅读，答案放最后。`
+- `$ielts-daily 我今天听力做错了第12、18题，请根据我发的原文分析干扰项。`
+
+安装不会自动创建推送。支持定时任务的客户端可另行要求每日推送并指定时区。命令行用户可从仓库根目录运行 `python3 skills/ielts-daily/scripts/lesson.py 2027-01-05` 导出指定日期词表和学习链接。需要 Python 3.8 或以上版本。
