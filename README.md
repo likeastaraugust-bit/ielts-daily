@@ -9,11 +9,21 @@
 | 时段 | 任务 |
 | --- | --- |
 | 早晨 | [IDP 整卷](https://ielts.idp.com/about/ielts-familiarisation-tests) 或 [British Council 模考](https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test)，在官方播放器做四部分 40 题，回到网页记录分数 |
-| 通勤及午休 | 每天 210 词分七组，从 350 词中轮换，收藏生词 |
+| 通勤及午休 | 每天 5 个场景 × 42 个词条，遮词回想或拼写自测 |
 | 晚间 | 口语三部分、学术阅读 60 分钟、图表与议论文 60 分钟 |
 | 睡前 | 复盘定位错误和拼写，重做错题 |
 
 网页包含 8 组官方听力专项入口、10 组口语写作主题和一套 40 题媒体阅读自测。固定材料会重复，建议区分初测和重做分数。媒体阅读使用 National Geographic、Smithsonian 和 NASA Science 原文链接，自编题与模拟数据仅供训练。项目独立制作，未收录第三方录音、全文或付费题库，与 IELTS 官方和雅思哥无隶属关系。
+
+## [场景词库](https://ielts-daily-listen-72a6.earnedraven256.chatgpt.site/#vocabulary)
+
+2,520 个不同的英文词条，分成 20 个主题、60 个场景。每天 210 个单词和词组，每 12 天循环一次。另有 56 个旧版基础词可在「基础加练」中按场景复习，不占当日名额。按北京时间切换日期，同一天网页与脚本选取相同的词条。学习进度在浏览器本地保存。
+
+- **按场景学**　打开「词库」，选择「租房与住宿」后，可单独练看房与房型、租约与费用、家具与报修。
+- **查搭配**　英文、中文和搭配都能搜。例词 contract 放在租约、求职和物理语境中，分别比较 renew a contract、sign a contract 和 materials contract as they cool。
+- **拼写复习**　点开一组，选择遮中文、遮英文或拼写自测。每次最多出 10 题，优先抽取未标记掌握的词，拼错的自动加入生词本。按本词库拼写判定，其他正确变体也可能被标成错词。
+
+主题编排参考 [Pauline Cullen《Cambridge Vocabulary for IELTS》出版社目录](https://assets.cambridge.org/97805217/09767/toc/9780521709767_toc.pdf)。中英文词条与例子由本项目独立整理，词性和释义只标当前语境。
 
 ## 安装 Skill
 
@@ -26,5 +36,15 @@
 - `$ielts-daily 开始口语全真模拟，一次问一题，最后再点评。`
 - `$ielts-daily 用三篇新的英文媒体文章出一套40题阅读，答案放最后。`
 - `$ielts-daily 我今天听力做错了第12、18题，请根据我发的原文分析干扰项。`
+
+### 导出词表
+
+在仓库根目录运行下面的命令，分别查看目录、导出整个主题和单个场景。脚本从网页读取数据，无需联网。每日 JSON 的 vocabulary 字段按场景分组，每组包含 chapter、scene 和 entries。主词按英文词头去重，其他用法记录在 other_contexts。
+
+```sh
+python3 skills/ielts-daily/scripts/lesson.py --list
+python3 skills/ielts-daily/scripts/lesson.py --scene 租房与住宿
+python3 skills/ielts-daily/scripts/lesson.py --scene 租约与费用
+```
 
 安装不会自动创建推送。支持定时任务的客户端可另行要求每日推送并指定时区。命令行用户可从仓库根目录运行 `python3 skills/ielts-daily/scripts/lesson.py 2027-01-05` 导出指定日期词表和学习链接。需要 Python 3.8 或以上版本。
