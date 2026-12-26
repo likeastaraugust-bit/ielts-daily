@@ -1,8 +1,18 @@
 # 雅思随听 · IELTS Daily
 
-[打开公开学习页](https://ielts-daily-listen-72a6.earnedraven256.chatgpt.site) · [下载项目 ZIP](https://github.com/likeastaraugust-bit/ielts-daily/archive/refs/heads/main.zip)
+[安装手机网页版](https://likeastaraugust-bit.github.io/ielts-daily/) · [打开原版学习页](https://ielts-daily-listen-72a6.earnedraven256.chatgpt.site) · [下载项目 ZIP](https://github.com/likeastaraugust-bit/ielts-daily/archive/refs/heads/main.zip)
 
 面向在职自学者的雅思学术类练习页与 Codex Skill。可直接使用网页，也可以下载 ZIP 并在浏览器中打开 `skills/ielts-daily/assets/index.html`。无需安装依赖。联网访问第三方原文与音频，部分网站可能要求登录或订阅。进度和作答保存在当前浏览器，清除浏览器数据会丢失记录。
+
+## 手机使用
+
+[下载离线学习手册 EPUB](https://likeastaraugust-bit.github.io/ielts-daily/ielts-daily.epub) · [备用下载](https://github.com/likeastaraugust-bit/ielts-daily/raw/refs/heads/main/docs/ielts-daily.epub)
+
+用 Safari 或 Chrome 打开[雅思随听手机版](https://likeastaraugust-bit.github.io/ielts-daily/)，轻点「添加到桌面」查看操作说明。iPhone 可以在 Safari 的共享菜单中添加到主屏幕，安卓可以在 Chrome 菜单中添加或安装。
+
+首次从桌面启动时请联网，页面显示「离线就绪」后再断网。词库、口语题、写作题、阅读题目和笔记功能支持离线，外站音频、阅读原文及词典需要联网。个人记录仅存在当前浏览器或网页应用的本地存储中，旧网址的进度不会自动迁移。手机端没有单独的推送服务。
+
+手机网页托管在本仓库的 docs 目录，部署新版本时同步更新 docs/index.html 和 docs/sw.js 的 VERSION。
 
 ## 每天怎么练
 
