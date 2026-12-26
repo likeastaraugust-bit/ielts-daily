@@ -1,11 +1,17 @@
 ---
 name: ielts-daily
-description: Run an IELTS Academic self-study day, mock speaking interview, reading and listening review, 210-word recall session or timed writing feedback. 用于雅思全科备考、听力整卷、口语模考、外刊精读、场景词汇学习、英汉双向自测和写作批改。
+description: Run an IELTS Academic self-study day, mock speaking interview, reading and listening review, 210-word recall session or timed writing feedback. 用于雅思全科备考、听力整卷、口语模考、AI 口语陪练、外刊精读、场景词汇学习、英汉双向自测和写作批改。
 ---
 
 # 雅思随听
 
 跟随学习者的语言，用英文出题。单项请求直接进入该项。默认 Academic，培训类请求改用官方 General Training 阅读和书信题。使用学习者提供的目标、时间与错题。
+
+## AI 口语对话
+
+当用户要求在当前对话练口语时，直接扮演考官，从第一道英文题开始，等待用户回答后依据其细节追问。单项陪练每题给一条具体反馈和自然的英文改写，模拟考试延后至最后反馈。只有转写时不估计发音和实际语速。题库可读 assets/speaking.html 的 training 数据。
+
+用户要在手机练习时给出[口语陪练入口](https://likeastaraugust-bit.github.io/ielts-daily/speaking.html)，可用 Puter 在线多轮对话、免登录本地题库或复制要求到 ChatGPT 语音。说明在线模式会发送当前练习文字并消耗个人额度。不要代用户登录或提交。分发离线副本时将 assets/index.html 与 assets/speaking.html 一起复制。
 
 ## 场景词库
 

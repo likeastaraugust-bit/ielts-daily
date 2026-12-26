@@ -10,12 +10,37 @@
   "background_color": "#f6f8fc",
   "theme_color": "#ffffff",
   "icons": [
-    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name":"场景词库","url":"./#vocabulary"},
-    {"name":"每日训练","url":"./"}
+    {
+      "name": "AI 口语陪练",
+      "url": "./speaking.html"
+    },
+    {
+      "name": "场景词库",
+      "url": "./#vocabulary"
+    },
+    {
+      "name": "每日训练",
+      "url": "./"
+    }
   ]
 }

@@ -1,10 +1,10 @@
 // Keep other projects on this GitHub Pages origin and all third-party media untouched.
 const ROOT = new URL('./', self.location.href).href;
 const PREFIX = 'ielts-daily:' + ROOT + ':';
-const VERSION = 'v1';
+const VERSION = 'v2-speaking';
 const CACHE = PREFIX + VERSION;
 const HOME = ROOT + 'index.html';
-const FILES = ['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(name=>ROOT+name);
+const FILES = ['index.html','speaking.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(name=>ROOT+name);
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
