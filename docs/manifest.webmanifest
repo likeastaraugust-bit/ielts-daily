@@ -3,7 +3,7 @@
   "lang": "zh-CN",
   "name": "雅思随听 · IELTS Daily",
   "short_name": "雅思随听",
-  "description": "每天练习雅思听说读写，离线学场景词汇。",
+  "description": "每天练习雅思听说读写，提前下载两周学习包和场景词汇。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

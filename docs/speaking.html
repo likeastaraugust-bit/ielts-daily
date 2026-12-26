@@ -143,6 +143,7 @@ footer{margin-top:20px;font-size:14px;color:#516483}
 </section>
 <footer>雅思随听 · 原创模拟练习。语音识别可能有误，提交前请核对。</footer>
 </main>
+<script src="./packs.js"></script>
 <script>
 'use strict'
 const training = [
@@ -470,6 +471,30 @@ const box=el('subject')
 labels.forEach((topic,i)=>box.add(new Option(topic,i)))
 box.value=String(dailyId())
 const picker=()=>Number(box.value)
+const chosenDate=new URLSearchParams(location.search).get('date')
+let selectedByHand=false
+const dailyChoices=new Map(), studyDates=new Map()
+function addStudyDate(d){
+ const p=window.StudyPacks?.get(d)
+ if(!p||dailyChoices.has(d))return
+ const i=training.length
+ training.push(p.speaking)
+ followups.push('Would you recommend this to other people? Why or why not?')
+ labels.push(d.slice(5)+' · '+p.topic)
+ box.add(new Option(labels[i],i),box.options[0])
+ dailyChoices.set(d,i)
+ studyDates.set(i,d)
+}
+function refreshChoice(){
+ if(session)return
+ const today=day()
+ addStudyDate(today)
+ if(chosenDate)addStudyDate(chosenDate)
+ if(!selectedByHand){
+   const value=dailyChoices.get(chosenDate||today)??dailyId()
+   if(picker()!==value){box.value=String(value);options()}
+ }
+}
 function makePlan(i,scope){
  const t=training[i]
  const first=t.p1.map(q=>({part:1,q}))
@@ -489,6 +514,8 @@ function node(tag,content,cls=''){
 }
 function timeFormat(s){return [Math.floor(s/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')}
 function options(){
+ document.querySelector('[data-part="1"] small').textContent='日常问答 · '+training[picker()].p1.length+' 题'
+ document.querySelector('[data-part="3"] small').textContent='深入讨论 · '+training[picker()].p3.length+' 题'
  const online=mode==='cloud'
  for(const [id,key,value] of [['parts','part',part],['modes','mode',mode]]){
   el(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(value))))
@@ -511,8 +538,8 @@ function promptForVoice(){
  (part===0?'模拟三部分考试，过程中不纠错，最后用中文总结。':'每次回答后，给一句具体中文反馈和一个保留原意的英文改写，再继续。')+
  '若有 Part 2，请给完整任务卡，留一分钟准备，让我讲一至两分钟，等我说 finished 再继续。没有可靠音频依据时不评发音。结束时给出需要重练的一题。参考问题如下。\n'+questions.join('\n')
 }
-el('todayButton').onclick=()=>{box.value=String(dailyId());options()}
-box.onchange=options
+el('todayButton').onclick=()=>{selectedByHand=true;box.value=String(dailyChoices.get(day())??dailyId());options()}
+box.onchange=()=>{selectedByHand=true;options()}
 el('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>{part=Number(b.dataset.part);options()})
 el('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;notify('connectStatus','');options()})
 el('copy').onclick=async()=>{
@@ -642,7 +669,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording)
 function begin(){
  if(mode==='cloud'&&connection!=='ready')return
  const i=picker(),plan=makePlan(i,part)
- session={date:day(),topic:i,plan,turns:[],question:plan[0],scope:part,online:mode==='cloud'}
+ session={date:studyDates.get(i)||day(),topic:i,plan,turns:[],question:plan[0],scope:part,online:mode==='cloud'}
  el('past').open=false;el('help').open=false
  text('titleText',labels[i]+' · '+(session.online?'在线 AI':'本地跟练'))
  show('room');renderQuestion()
@@ -779,7 +806,7 @@ el('again').onclick=()=>{
  if(mode==='cloud'&&!window.puter?.auth?.isSignedIn()){connection='login';options();show('choice');return}
  begin()
 }
-el('reset').onclick=()=>{session=null;options();show('choice')}
+el('reset').onclick=()=>{session=null;refreshChoice();options();show('choice')}
 el('savePractice').onclick=()=>{
  const s=session,key='daily-'+s.date
  try{
@@ -792,6 +819,7 @@ el('savePractice').onclick=()=>{
  }catch{text('saved','当前浏览器无法保存。请复制需要保留的回答。')}
 }
 options()
+window.StudyPacks?.subscribe(refreshChoice)
 if(location.protocol==='https:'&&'serviceWorker' in navigator&&location.pathname.includes('/ielts-daily/')){
  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
 }

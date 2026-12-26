@@ -1,10 +1,10 @@
 // Keep other projects on this GitHub Pages origin and all third-party media untouched.
 const ROOT = new URL('./', self.location.href).href;
 const PREFIX = 'ielts-daily:' + ROOT + ':';
-const VERSION = 'v2-speaking';
+const VERSION = 'v3-daily';
 const CACHE = PREFIX + VERSION;
 const HOME = ROOT + 'index.html';
-const FILES = ['index.html','speaking.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(name=>ROOT+name);
+const FILES = ['index.html','speaking.html','packs.js','lessons.js','daily.css','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(name=>ROOT+name);
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
@@ -39,6 +39,6 @@ self.addEventListener('message', event=>{
   if(event.data!=='check-offline'||!event.ports[0])return;
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
-    event.ports[0].postMessage({ready:!!(await cache.match(HOME))});
+    event.ports[0].postMessage({ready:(await Promise.all(FILES.map(url=>cache.match(url)))).every(Boolean)});
   })());
 });
